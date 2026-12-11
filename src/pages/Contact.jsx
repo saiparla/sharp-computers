@@ -1,11 +1,56 @@
-import React from 'react';
-import { Box, Container, Typography, TextField, Button, MenuItem, Paper, Select } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Container, Typography, TextField, Button, MenuItem, Paper, Select, Alert, CircularProgress } from '@mui/material';
 import PhoneIcon from '@mui/icons-material/Phone';
 import EmailIcon from '@mui/icons-material/Email';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import SendIcon from '@mui/icons-material/Send';
 
+const initialForm = {
+  name: '',
+  email: '',
+  service: 'General Inquiry',
+  message: '',
+};
+
 const Contact = () => {
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState({ type: null, message: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setStatus({ type: null, message: '' });
+    setSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await response.json();
+
+      if (!response.ok || !data.ok) {
+        throw new Error(data.error || 'Failed to send message.');
+      }
+
+      setStatus({ type: 'success', message: data.message });
+      setForm(initialForm);
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        message: err.message || 'Something went wrong. Please try again.',
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <Box sx={{ width: '100%', bgcolor: '#f8f9fa' }}>
       {/* Page Header */}
@@ -146,7 +191,13 @@ const Contact = () => {
                 Send a Message
               </Typography>
 
-              <Box component="form" id="contactForm" noValidate sx={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {status.message && (
+                <Alert severity={status.type === 'success' ? 'success' : 'error'} sx={{ mb: 2 }}>
+                  {status.message}
+                </Alert>
+              )}
+
+              <Box component="form" id="contactForm" noValidate onSubmit={handleSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 
                 {/* Name */}
                 <Box>
@@ -159,9 +210,12 @@ const Contact = () => {
                     hiddenLabel
                     id="name"
                     name="name"
+                    value={form.name}
+                    onChange={handleChange}
                     placeholder="Enter your full name"
                     variant="outlined"
                     size="small"
+                    disabled={submitting}
                     sx={{ '& .MuiOutlinedInput-root': { borderRadius: '6px' }, '& input': { fontSize: '0.85rem', p: '10px 14px' } }}
                   />
                 </Box>
@@ -178,9 +232,12 @@ const Contact = () => {
                     id="email"
                     name="email"
                     type="email"
+                    value={form.email}
+                    onChange={handleChange}
                     placeholder="your.email@example.com"
                     variant="outlined"
                     size="small"
+                    disabled={submitting}
                     sx={{ '& .MuiOutlinedInput-root': { borderRadius: '6px' }, '& input': { fontSize: '0.85rem', p: '10px 14px' } }}
                   />
                 </Box>
@@ -194,9 +251,11 @@ const Contact = () => {
                     fullWidth
                     id="service"
                     name="service"
-                    defaultValue="General Inquiry"
+                    value={form.service}
+                    onChange={handleChange}
                     variant="outlined"
                     size="small"
+                    disabled={submitting}
                     sx={{ borderRadius: '6px', fontSize: '0.85rem' }}
                   >
                     <MenuItem value="General Inquiry" sx={{ fontSize: '0.85rem' }}>General Inquiry</MenuItem>
@@ -220,10 +279,13 @@ const Contact = () => {
                     hiddenLabel
                     id="message"
                     name="message"
+                    value={form.message}
+                    onChange={handleChange}
                     placeholder="Tell us about your requirements..."
                     multiline
                     rows={4}
                     variant="outlined"
+                    disabled={submitting}
                     sx={{ '& .MuiOutlinedInput-root': { borderRadius: '6px' }, '& textarea': { fontSize: '0.85rem' } }}
                   />
                 </Box>
@@ -232,7 +294,8 @@ const Contact = () => {
                   type="submit"
                   fullWidth
                   variant="contained"
-                  startIcon={<SendIcon sx={{ fontSize: '1.1rem !important' }} />}
+                  disabled={submitting}
+                  startIcon={submitting ? <CircularProgress size={18} color="inherit" /> : <SendIcon sx={{ fontSize: '1.1rem !important' }} />}
                   sx={{ 
                     py: '10px', 
                     fontSize: '0.9rem', 

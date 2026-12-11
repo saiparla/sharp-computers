@@ -60,7 +60,24 @@ const Footer = () => {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Sharp Computers. All Rights Reserved.</p>
+          <div className="container footer-bottom-inner">
+            <p className="footer-copyright">
+              &copy; {new Date().getFullYear()} Sharp Computers. All Rights Reserved.
+            </p>
+            <p className="footer-powered">
+              powered by{' '}
+              <a
+                href="https://hippocloud.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hippocloud-brand"
+                aria-label="Visit HippoCloud website"
+              >
+                <span className="hippo">hippo</span>
+                <span className="cloud">cloud</span>
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
     </>

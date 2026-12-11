@@ -99,19 +99,19 @@ const Products = () => {
       </Box>
 
       {/* Products Section */}
-      <Box sx={{ py: 8 }}>
+      <Box sx={{ py: { xs: 4, md: 5 } }}>
         <Container>
-          <Box sx={{ textAlign: 'center', mb: 6 }}>
-            <Typography variant="h4" component="h2" sx={{ fontWeight: 600, mb: 2 }}>
+          <Box sx={{ textAlign: 'center', mb: { xs: 3, md: 4 } }}>
+            <Typography variant="h4" component="h2" sx={{ fontWeight: 600, mb: 1.5 }}>
               Product Range
             </Typography>
-            <Box sx={{ width: 60, height: 3, bgcolor: 'primary.main', mx: 'auto', mb: 2 }} />
+            <Box sx={{ width: 60, height: 3, bgcolor: 'primary.main', mx: 'auto', mb: 1.5 }} />
             <Typography variant="body1" color="text.secondary">
               We supply a wide range of IT and electronic products sourced from trusted brands.
             </Typography>
           </Box>
 
-          <Box sx={{ maxWidth: 600, mx: 'auto', mb: 6 }}>
+          <Box sx={{ maxWidth: 600, mx: 'auto', mb: { xs: 3, md: 4 } }}>
             <TextField
               fullWidth
               variant="outlined"
@@ -127,8 +127,8 @@ const Products = () => {
             <Box sx={{
               display: 'grid',
               gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(4, 1fr)' },
-              gap: { xs: '10px', sm: '20px', md: '30px' },
-              mt: 4
+              gap: { xs: '8px', sm: '12px', md: '16px' },
+              mt: 2
             }}>
               {filteredProducts.length === 0 ? (
                 <Box sx={{ gridColumn: '1 / -1' }}>
@@ -155,9 +155,9 @@ const Products = () => {
             const displayedProducts = isExpanded ? products : products.slice(0, initialLimit);
 
             return (
-              <Box key={categoryName} id={categoryId} sx={{ mb: 8, scrollMarginTop: '100px' }}>
-                <Box sx={{ textAlign: 'center', pt: 2, mb: 4 }}>
-                  <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 2 }}>
+              <Box key={categoryName} id={categoryId} sx={{ mb: { xs: 4, md: 5 }, scrollMarginTop: '88px' }}>
+                <Box sx={{ textAlign: 'center', pt: 0, mb: 2 }}>
+                  <Typography variant="h5" component="h3" sx={{ fontWeight: 600, mb: 1 }}>
                     {categoryName}
                   </Typography>
                   <Box sx={{ width: 60, height: 3, bgcolor: 'primary.main', mx: 'auto' }} />
@@ -166,8 +166,8 @@ const Products = () => {
                 <Box sx={{
                   display: 'grid',
                   gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(4, 1fr)' },
-                  gap: { xs: '10px', sm: '20px', md: '30px' },
-                  mt: 4
+                  gap: { xs: '8px', sm: '12px', md: '16px' },
+                  mt: 1.5
                 }}>
                   {displayedProducts.map((product, idx) => (
                     <Box key={idx}>
@@ -177,7 +177,7 @@ const Products = () => {
                 </Box>
 
                 {!isExpanded && products.length > initialLimit && (
-                  <Box sx={{ textAlign: 'center', mt: 4 }}>
+                  <Box sx={{ textAlign: 'center', mt: 2 }}>
                     <Button variant="outlined" color="primary" onClick={() => toggleCategoryExpanded(categoryName)}>
                       View All {categoryName}
                     </Button>

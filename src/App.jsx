@@ -19,7 +19,7 @@ import Privacy from './pages/Privacy';
 
 function App() {
   return (
-    <Router basename="/sharp-computers">
+    <Router>
       <ScrollToTop />
       <Header />
       <main style={{ minHeight: '80vh' }}>

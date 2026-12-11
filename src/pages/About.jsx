@@ -1,4 +1,5 @@
 import React from 'react';
+import TrustedPartnersMarquee from '../components/TrustedPartnersMarquee';
 
 const About = () => {
   return (
@@ -69,18 +70,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-light">
-        <div className="container text-center">
-          <h2 className="mb-50">Our Brand Partnerships</h2>
-          <div className="partners-grid-page fade-in-up">
-            <div className="partner-card"><i className="fa-brands fa-dell"></i> <span>Dell</span></div>
-            <div className="partner-card"><span>Lenovo</span></div>
-            <div className="partner-card"><span>Intel</span></div>
-            <div className="partner-card"><span>HP</span></div>
-            <div className="partner-card"><span>Canon</span></div>
-          </div>
-        </div>
-      </section>
+      <TrustedPartnersMarquee />
     </>
   );
 };

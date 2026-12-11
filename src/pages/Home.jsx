@@ -5,6 +5,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import productsData from '../data/products.json';
 import ProductCard from '../components/ProductCard';
 import VisualSolutionsSlider from '../components/VisualSolutionsSlider';
+import TrustedPartnersMarquee from '../components/TrustedPartnersMarquee';
+import { googleReviews, googleReviewsSummary, GOOGLE_MAPS_PLACE_URL } from '../data/googleReviews';
 
 const orderedCategories = [
   "Laptops & Desktops",
@@ -93,6 +95,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <TrustedPartnersMarquee />
 
       {/* Tally Solutions Section */}
       <section className="section-padding">
@@ -214,35 +218,42 @@ const Home = () => {
         </Container>
       </Box>
 
-      {/* Testimonials Section */}
-      <section className="section-padding">
+      {/* Google Reviews */}
+      <section className="section-padding" id="reviews">
         <div className="container">
           <div className="section-header text-center fade-in-up">
             <h2>What Our Clients Say</h2>
-            <p>Trusted by over 500+ businesses in Vijayawada.</p>
+            <p>Real feedback from customers on Google Maps.</p>
+            <a
+              href={GOOGLE_MAPS_PLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="google-rating-banner fade-in-up"
+            >
+              <i className="fa-brands fa-google" aria-hidden="true" />
+              <span className="google-rating-score">{googleReviewsSummary.rating}</span>
+              <span className="google-rating-stars" aria-label={`${googleReviewsSummary.rating} out of 5 stars`}>
+                <i className="fa-solid fa-star" />
+                <i className="fa-solid fa-star" />
+                <i className="fa-solid fa-star" />
+                <i className="fa-solid fa-star" />
+                <i className="fa-solid fa-star-half-stroke" />
+              </span>
+              <span className="google-rating-count">{googleReviewsSummary.totalReviews} Google reviews</span>
+            </a>
           </div>
           <div className="testimonials-grid">
-            <div className="testimonial-card">
-              <div className="stars">
-                <i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i>
-              </div>
-              <p>"Sharp Computers transformed our entire IT infrastructure. Their Tally support is unmatched in the region."</p>
-              <h4>- Rajesh Kumar, CEO, TechFlow</h4>
-            </div>
-            <div className="testimonial-card">
-              <div className="stars">
-                <i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i>
-              </div>
-              <p>"Quick response time and professional service. Highly recommend them for CCTV and security installations."</p>
-              <h4>- Priya Sharma, Director, EduSmart</h4>
-            </div>
-            <div className="testimonial-card">
-              <div className="stars">
-                <i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star"></i><i className="fa-solid fa-star-half-stroke"></i>
-              </div>
-              <p>"We have been buying hardware from them for 10 years. Excellent after-sales support and genuine products."</p>
-              <h4>- V. Reddy, Vijayawada Traders</h4>
-            </div>
+            {googleReviews.map((review) => (
+              <article key={review.id} className="testimonial-card fade-in-up">
+                <div className="stars" aria-hidden="true">
+                  {Array.from({ length: review.rating }, (_, i) => (
+                    <i key={i} className="fa-solid fa-star" />
+                  ))}
+                </div>
+                <p>&ldquo;{review.text}&rdquo;</p>
+                <h4>— {review.author}</h4>
+              </article>
+            ))}
           </div>
         </div>
       </section>

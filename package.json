@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "node server/index.js",
+    "test:smtp": "node server/testSmtp.js"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -17,7 +19,9 @@
     "@mui/material": "^9.4.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.3"
+    "react-router-dom": "^7.18.3",
+    "dotenv": "^17.2.3",
+    "nodemailer": "^7.0.11"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
